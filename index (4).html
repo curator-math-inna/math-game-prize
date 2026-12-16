@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Нагорода за практикум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+:root{--blue:#0A1EF5;--blue2:#0476F3;--ice:#E6F2FF;--line:#CDE4FD;--ink:#0E1424;--muted:#4A5675;--amber:#FEBC2E;--gold:#E0A200}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#F4F9FF;color:var(--ink);font-family:'Google Sans Flex','Google Sans',Inter,system-ui,sans-serif}
+body{background-image:linear-gradient(#DCEBFE 1.5px,transparent 1.5px),linear-gradient(90deg,#DCEBFE 1.5px,transparent 1.5px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.app{max-width:560px;margin:0 auto;padding:16px 16px 40px;min-height:100vh;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 18px}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#FF5F57}.dots i:nth-child(2){background:#FEBC2E}.dots i:nth-child(3){background:#28C840}
+.logo{height:22px}.top span{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 14px 0 rgba(10,30,245,.1)}
+.kick{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue2)}
+h1{margin:6px 0 8px;font-size:30px;line-height:1.15;color:var(--blue)}
+h2{margin:0;font-size:24px;line-height:1.2;color:var(--blue)}
+p{margin:0;font-size:17px;line-height:1.5;color:var(--muted)}
+.mono{font-family:'JetBrains Mono',monospace}
+label{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
+input{width:100%;font:inherit;font-size:18px;padding:13px 16px;border:2px solid var(--line);border-radius:14px;background:#F8FBFF;color:var(--ink)}
+input:focus{outline:none;border-color:var(--blue)}
+.btn{display:block;width:100%;margin-top:16px;padding:15px 18px;border:none;border-radius:16px;background:var(--blue);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #0717A8;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0717A8}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--line);box-shadow:none}
+.btn:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+.graph{width:100%;display:block;margin-top:10px}
+.sval{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.sval b{font-size:34px;color:var(--blue)}
+.sval span{font-size:15px;color:var(--muted)}
+.hidden{display:none!important}
+.medalwrap{display:flex;justify-content:center;margin:4px 0 8px}
+.medal{width:220px;height:260px;transform:scale(0) rotate(-20deg);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.medal.pop{transform:scale(1) rotate(0)}
+.medal .shine{animation:spin 8s linear infinite;transform-origin:110px 150px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.award{text-align:center}
+.award .who{font-size:28px;font-weight:800;color:var(--ink);margin:6px 0 2px}
+.award .for{font-size:16px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chips span{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;background:var(--ice);color:var(--blue);border-radius:999px;padding:8px 14px}
+.msg{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:20px;padding:18px 20px;text-align:left}
+.msg p{color:#fff}
+.sign{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:2px solid rgba(255,255,255,.3);font-size:14px}
+.sign b{color:var(--amber);font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bonus{margin-top:18px;text-align:left}
+.bonus .gift{display:flex;align-items:center;gap:10px;background:#FFF6DD;border:2px dashed var(--amber);border-radius:18px;padding:14px 16px;font-size:16px;font-weight:700;color:var(--ink)}
+.sh{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.sh h3{margin:0;font-size:19px;color:var(--blue)}
+.big{background:var(--ice);border-radius:16px;padding:14px 8px;text-align:center;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:clamp(14px,4.2vw,19px);font-weight:700;color:var(--blue)}
+.steps{margin:0;padding-left:22px;font-size:16px;line-height:1.55;color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cases div{border:2px solid var(--line);border-radius:14px;padding:8px 3px;text-align:center;font-size:13px;line-height:1.35;color:var(--ink)}
+.cases svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.cases b{display:block;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:-.3px;color:var(--blue);margin-top:2px}
+.ex{border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.6}
+.ex .mono{font-size:14px}
+.traps{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55}
+.traps b{color:var(--amber)}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-family:'JetBrains Mono',monospace;font-size:14px}
+@media (max-width:380px){.cases{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.medal{transition:none}.medal .shine{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="app">
+  <div class="top"><div class="dots"><i></i><i></i><i></i></div><img class="logo" src="data:image/png;base64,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" alt="znohub"><span>Нагорода від кураторки</span></div>
+
+  <section class="card" id="s1">
+    <div class="kick">Практикум виконано</div>
+    <h1>Площа криволінійної трапеції</h1>
+    <p>Усі завдання практикуму розв'язано — і на тебе чекає нагорода. Але спершу — останнє обчислення: порахуймо площу твоїх старань!</p>
+    <label for="nm">Як тебе звати?</label>
+    <input id="nm" maxlength="40" placeholder="Ім'я та прізвище" autocomplete="off">
+    <button class="btn" id="go">Обчислити площу ∫</button>
+  </section>
+
+  <section class="card hidden" id="s2" aria-live="polite">
+    <div class="kick">Обчислюємо…</div>
+    <h2 class="mono">S = ∫ старання dx</h2>
+    <svg class="graph" viewBox="0 0 520 300" role="img" aria-label="Графік: площа під кривою поступово зафарбовується">
+      <defs><clipPath id="clip"><rect id="cr" x="60" y="0" width="0" height="300"></rect></clipPath></defs>
+      <g stroke="#E6F2FF" stroke-width="1.5">
+        <line x1="40" y1="60" x2="500" y2="60"></line><line x1="40" y1="120" x2="500" y2="120"></line><line x1="40" y1="180" x2="500" y2="180"></line>
+      </g>
+      <path d="M60 250 L60 190 C 140 120, 220 70, 300 70 C 380 70, 430 50, 460 40 L460 250 Z" fill="#FEBC2E" opacity=".55" clip-path="url(#clip)"></path>
+      <line x1="40" y1="250" x2="505" y2="250" stroke="#4A5675" stroke-width="3" stroke-linecap="round"></line>
+      <line x1="40" y1="20" x2="40" y2="262" stroke="#4A5675" stroke-width="3" stroke-linecap="round"></line>
+      <path d="M40 220 C 60 200, 50 195, 60 190 C 140 120, 220 70, 300 70 C 380 70, 430 50, 460 40 C 475 36, 485 34, 500 32" fill="none" stroke="#0A1EF5" stroke-width="5" stroke-linecap="round"></path>
+      <line x1="60" y1="190" x2="60" y2="250" stroke="#0A1EF5" stroke-width="2" stroke-dasharray="6 6"></line>
+      <line x1="460" y1="40" x2="460" y2="250" stroke="#0A1EF5" stroke-width="2" stroke-dasharray="6 6"></line>
+      <g font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#4A5675">
+        <text x="52" y="278">a</text><text x="452" y="278">b</text><text x="506" y="270">x</text><text x="16" y="28">y</text>
+      </g>
+      <text x="300" y="26" text-anchor="middle" font-family="Google Sans Flex, sans-serif" font-size="16" font-weight="700" fill="#0A1EF5">y = твої старання</text>
+    </svg>
+    <div class="sval"><span>Площа зафарбованої фігури</span><b class="mono" id="sv">0%</b></div>
+  </section>
+
+  <section class="card award hidden" id="s3">
+    <div class="medalwrap">
+      <svg class="medal" id="medal" viewBox="0 0 220 260" role="img" aria-label="Золота медаль «Майстер площ»">
+        <path d="M70 0 L100 90 L80 100 L40 10 Z" fill="#0A1EF5"></path>
+        <path d="M150 0 L120 90 L140 100 L180 10 Z" fill="#0476F3"></path>
+        <g class="shine" opacity=".5">
+          <path d="M110 70 L116 130 L110 150 L104 130 Z M110 230 L104 170 L110 150 L116 170 Z M30 150 L90 144 L110 150 L90 156 Z M190 150 L130 156 L110 150 L130 144 Z" fill="#FEBC2E"></path>
+        </g>
+        <circle cx="110" cy="150" r="76" fill="#FEBC2E" stroke="#E0A200" stroke-width="6"></circle>
+        <circle cx="110" cy="150" r="60" fill="none" stroke="#FFF3C4" stroke-width="3" stroke-dasharray="4 6"></circle>
+        <text x="110" y="140" text-anchor="middle" font-family="serif" font-size="54" fill="#0E1424">∫</text>
+        <text x="110" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#0E1424">S = MAX</text>
+      </svg>
+    </div>
+    <div class="kick">Нагорода «Майстер площ»</div>
+    <div class="who" id="who">Учасник практикуму</div>
+    <div class="for">за виконання всіх завдань практикуму<br><b>«Площа криволінійної трапеції»</b></div>
+    <div class="chips"><span>верхня − нижня ✓</span><span>межі по x ✓</span><span>F(b) − F(a) ✓</span></div>
+    <div class="msg">
+      <p>Тепер ти знаєш головний секрет: площа — це інтеграл «верхня мінус нижня», а межі — точки перетину. Ти вже показуєш, що все можеш, тож на НМТ такі задачі будуть звичною роботою. Так тримати!</p>
+      <div class="sign"><b>Пишаюся тобою!</b><span>твоя кураторка ZNOHUB · <span id="dt"></span></span></div>
+    </div>
+    <div class="bonus">
+      <div class="gift">🎁 Бонус до нагороди: міні-шпора, щоб не забути головне</div>
+      <div class="sh" style="margin-top:14px">
+        <h3>Головна формула</h3>
+        <div class="big">S = ∫ₐᵇ (верхня − нижня) dx</div>
+        <h3>Алгоритм за 5 кроків</h3>
+        <ol class="steps">
+          <li>Намалюй графіки (хоча б схематично).</li>
+          <li>Знайди точки перетину: прирівняй функції — це межі <b>a</b> і <b>b</b>.</li>
+          <li>Визнач, який графік вище — він «верхній».</li>
+          <li>Склади інтеграл «верхня мінус нижня».</li>
+          <li>Знайди первісну F і порахуй F(b) − F(a).</li>
+        </ol>
+        <h3>Три випадки</h3>
+        <div class="cases">
+          <div><svg viewBox="0 0 100 70" aria-hidden="true"><line x1="6" y1="60" x2="96" y2="60" stroke="#4A5675" stroke-width="2"></line><path d="M20 60 Q50 0 80 60 Z" fill="#FEBC2E" opacity=".6"></path><path d="M14 66 Q50 -6 86 66" fill="none" stroke="#0A1EF5" stroke-width="3"></path></svg>над Ox<b>S = ∫ f dx</b></div>
+          <div><svg viewBox="0 0 100 70" aria-hidden="true"><line x1="6" y1="12" x2="96" y2="12" stroke="#4A5675" stroke-width="2"></line><path d="M20 12 Q50 72 80 12 Z" fill="#FEBC2E" opacity=".6"></path><path d="M14 4 Q50 78 86 4" fill="none" stroke="#0A1EF5" stroke-width="3"></path></svg>під Ox<b>S = −∫ f dx</b></div>
+          <div><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M20 52 Q50 4 80 52 Q50 64 20 52 Z" fill="#FEBC2E" opacity=".6"></path><path d="M12 62 Q50 -10 88 62" fill="none" stroke="#0A1EF5" stroke-width="3"></path><path d="M10 50 Q50 70 90 50" fill="none" stroke="#0476F3" stroke-width="3" stroke-dasharray="5 4"></path></svg>між графіками<b>S = ∫(f − g)dx</b></div>
+        </div>
+        <h3>Приклад</h3>
+        <div class="ex">Площа між <span class="mono">y = x</span> і <span class="mono">y = x²</span>:<br>
+          перетин: <span class="mono">x = x² → x = 0, x = 1</span>; на [0; 1] вище пряма<br>
+          <span class="mono">S = ∫₀¹ (x − x²) dx = ½ − ⅓ = <b style="color:#0A1EF5">1/6</b></span></div>
+        <h3>Потрібні первісні</h3>
+        <div class="ex sum"><span>k → kx</span><span>xⁿ → xⁿ⁺¹/(n+1)</span><span>1/x → ln|x|</span><span>eˣ → eˣ</span><span>sin x → −cos x</span><span>cos x → sin x</span></div>
+        <div class="traps"><b>Пастки:</b> площа не буває від'ємною · межі беремо по x · фігура з двох частин — рахуй кожну окремо · спершу F(b), потім мінус F(a)</div>
+      </div>
+    </div>
+    <div class="row"><button class="btn" id="more">Ще конфеті</button><button class="btn ghost" id="again">Спочатку</button></div>
+  </section>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+$('dt').textContent=new Date().toLocaleDateString('uk-UA');
+$('go').onclick=()=>{
+  const n=$('nm').value.trim();$('who').textContent=n||'Учасник практикуму';
+  $('s1').classList.add('hidden');$('s2').classList.remove('hidden');
+  const t0=performance.now(),D=2200,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function step(t){const k=red?1:Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
+    $('cr').setAttribute('width',400*e);$('sv').textContent=Math.round(100*e)+'%';
+    if(k<1)requestAnimationFrame(step);else setTimeout(reveal,500)})(t0);
+};
+function reveal(){
+  $('s2').classList.add('hidden');$('s3').classList.remove('hidden');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('medal').classList.add('pop')));confetti(200);
+}
+$('more').onclick=()=>confetti(180);
+$('again').onclick=()=>{$('s3').classList.add('hidden');$('medal').classList.remove('pop');$('cr').setAttribute('width',0);$('sv').textContent='0%';$('s1').classList.remove('hidden')};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
+function confetti(len){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=$('fx'),x=c.getContext('2d');const Wd=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;
+  const cols=['#0A1EF5','#548AF2','#FEBC2E','#FF8FB1','#F7A93B','#CDE4FD'],sy=['∫','π','√','∑'];
+  const ps=Array.from({length:130},()=>({x:Math.random()*Wd,y:-Math.random()*H*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:4+Math.random()*6,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:Math.random()<.22?sy[Math.random()*4|0]:''}));
+  let t=0;(function f(){x.clearRect(0,0,Wd,H);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy*devicePixelRatio;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;
+    if(p.s){x.font='bold '+(p.r*5)+'px serif';x.fillText(p.s,0,0)}else x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++t<(len||150))requestAnimationFrame(f);else x.clearRect(0,0,Wd,H)})();
+}
+})();
+</script>
+</body>
+</html>
